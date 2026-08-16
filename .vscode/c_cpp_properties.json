@@ -1,0 +1,32 @@
+{
+    "configurations": [
+        {
+            "name": "STM32F446",
+            "compilerPath": "C:/Program Files (x86)/GNU Arm Embedded Toolchain/10 2021.10/bin/arm-none-eabi-gcc.exe",
+
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-arm",
+
+            "defines": [
+                "STM32F446xx",
+                "USE_HAL_DRIVER"
+            ],
+
+            "includePath": [
+                "${workspaceFolder}/Core/Inc",
+
+                "${workspaceFolder}/Drivers",
+                "${workspaceFolder}/Drivers/Device",
+                "${workspaceFolder}/Drivers/GPIO",
+
+                "${workspaceFolder}/Drivers/STM32F4xx_HAL_Driver/Inc",
+                "${workspaceFolder}/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy",
+
+                "${workspaceFolder}/Drivers/CMSIS/Device/ST/STM32F4xx/Include",
+                "${workspaceFolder}/Drivers/CMSIS/Include"
+            ]
+        }
+    ],
+    "version": 4
+}

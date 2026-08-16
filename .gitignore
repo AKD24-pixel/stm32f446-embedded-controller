@@ -1,0 +1,9 @@
+# STM32CubeIDE build output
+Debug/
+Release/
+
+# STM32CubeIDE workspace metadata
+.settings/
+
+# VS Code
+# Keep .vscode/c_cpp_properties.json
