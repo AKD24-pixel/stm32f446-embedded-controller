@@ -1,5 +1,11 @@
-#ifndef STM32F446XX_H
-#define STM32F446XX_H
+/*
+ * i2c_driver.h
+ *
+ *  Created on: Aug 15, 2026
+ *      Author: Aryan
+ */
+#ifndef INC_STM32F446XX_H
+#define INC_STM32F446XX_H
 
 #include <stdint.h>
 
