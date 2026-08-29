@@ -47,7 +47,9 @@
 								</option>
 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths.439285217" name="Include paths (-I)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths" useByScannerDiscovery="false" valueType="includePath">
 									<listOptionValue builtIn="false" value="../Core/Inc"/>
+									<listOptionValue builtIn="false" value="../Drivers/I2C"/>
 									<listOptionValue builtIn="false" value="../Drivers/RCC"/>
+									<listOptionValue builtIn="false" value="../Drivers/SSD1306"/>
 									<listOptionValue builtIn="false" value="../Drivers/Device"/>
 									<listOptionValue builtIn="false" value="../Drivers/GPIO"/>
 								</option>
