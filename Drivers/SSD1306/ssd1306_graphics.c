@@ -35,10 +35,30 @@
  *
  */
 
-void SSD1306_DrawPixel(SSD1306_Handle_t *pSSD1306, uint8_t X, uint8_t Y, uint8_t State)
+void SSD1306_DrawPixel(SSD1306_Handle_t *pSSD1306,
+                       int16_t X,
+                       int16_t Y,
+                       uint8_t State)
 {
-	SSD1306_FrameBufferSetPixel(pSSD1306, X, Y, State);
+    if(pSSD1306 == 0)
+    {
+        return;
+    }
+
+    if((X < 0) ||
+       (X >= pSSD1306->Width) ||
+       (Y < 0) ||
+       (Y >= pSSD1306->Height))
+    {
+        return;
+    }
+
+    SSD1306_FrameBufferSetPixel(pSSD1306,
+                                (uint8_t)X,
+                                (uint8_t)Y,
+                                State);
 }
+
 
 /*
  * ================================================================
@@ -90,14 +110,14 @@ void SSD1306_DrawLine(SSD1306_Handle_t *pSSD1306,
     while(1)
     {
         /*
-         * Clip before converting to uint8_t.
+         * Clip before converting to int16_t.
          */
         if((X1 >= 0) && (X1 < pSSD1306->Width) &&
            (Y1 >= 0) && (Y1 < pSSD1306->Height))
         {
             SSD1306_DrawPixel(pSSD1306,
-                              (uint8_t)X1,
-                              (uint8_t)Y1,
+                              X1,
+                              Y1,
                               SSD1306_PIXEL_ON);
         }
 
@@ -142,10 +162,10 @@ void SSD1306_DrawLine(SSD1306_Handle_t *pSSD1306,
  */
 
 void SSD1306_DrawRectangle(SSD1306_Handle_t *pSSD1306,
-                           uint8_t X,
-                           uint8_t Y,
-                           uint8_t Width,
-                           uint8_t Height)
+						   int16_t X,
+						   int16_t Y,
+						   int16_t Width,
+						   int16_t Height)
 {
     int16_t X2;
     int16_t Y2;
@@ -155,13 +175,13 @@ void SSD1306_DrawRectangle(SSD1306_Handle_t *pSSD1306,
         return;
     }
 
-    if((Width == 0) || (Height == 0))
+    if((Width <= 0) || (Height <= 0))
     {
         return;
     }
 
-    X2 = (int16_t)X + Width - 1;
-    Y2 = (int16_t)Y + Height - 1;
+    X2 = X + Width - 1;
+    Y2 = Y + Height - 1;
 
     SSD1306_DrawLine(pSSD1306,
                      X,
@@ -208,10 +228,10 @@ void SSD1306_DrawRectangle(SSD1306_Handle_t *pSSD1306,
  */
 
 void SSD1306_FillRectangle(SSD1306_Handle_t *pSSD1306,
-                           uint8_t X,
-                           uint8_t Y,
-                           uint8_t Width,
-                           uint8_t Height)
+						   int16_t X,
+						   int16_t Y,
+						   int16_t Width,
+						   int16_t Height)
 {
     int16_t Y2;
 
@@ -220,7 +240,7 @@ void SSD1306_FillRectangle(SSD1306_Handle_t *pSSD1306,
         return;
     }
 
-    if((Width == 0) || (Height == 0))
+    if((Width <= 0) || (Height <= 0))
     {
         return;
     }
@@ -253,18 +273,20 @@ void SSD1306_FillRectangle(SSD1306_Handle_t *pSSD1306,
  */
 
 void SSD1306_DrawCircle(SSD1306_Handle_t *pSSD1306,
-                        uint8_t X,
-                        uint8_t Y,
-                        uint8_t Radius)
+                        int16_t X,
+                        int16_t Y,
+                        int16_t Radius)
 {
     int16_t x;
     int16_t y;
     int16_t decision;
 
-    int16_t px;
-    int16_t py;
-
     if(pSSD1306 == 0)
+    {
+        return;
+    }
+
+    if(Radius < 0)
     {
         return;
     }
@@ -272,129 +294,49 @@ void SSD1306_DrawCircle(SSD1306_Handle_t *pSSD1306,
     x = Radius;
     y = 0;
 
-    decision = 1 - x;
+    decision = 1 - Radius;
 
     while(x >= y)
     {
-        /*
-         * Octant 1
-         */
-        px = (int16_t)X + x;
-        py = (int16_t)Y + y;
+        SSD1306_DrawPixel(pSSD1306,
+                          X + x,
+                          Y + y,
+                          SSD1306_PIXEL_ON);
 
-        if((px >= 0) && (px < pSSD1306->Width) &&
-           (py >= 0) && (py < pSSD1306->Height))
-        {
-            SSD1306_DrawPixel(pSSD1306,
-                              (uint8_t)px,
-                              (uint8_t)py,
-                              SSD1306_PIXEL_ON);
-        }
+        SSD1306_DrawPixel(pSSD1306,
+                          X + y,
+                          Y + x,
+                          SSD1306_PIXEL_ON);
 
-        /*
-         * Octant 2
-         */
-        px = (int16_t)X + y;
-        py = (int16_t)Y + x;
+        SSD1306_DrawPixel(pSSD1306,
+                          X - y,
+                          Y + x,
+                          SSD1306_PIXEL_ON);
 
-        if((px >= 0) && (px < pSSD1306->Width) &&
-           (py >= 0) && (py < pSSD1306->Height))
-        {
-            SSD1306_DrawPixel(pSSD1306,
-                              (uint8_t)px,
-                              (uint8_t)py,
-                              SSD1306_PIXEL_ON);
-        }
+        SSD1306_DrawPixel(pSSD1306,
+                          X - x,
+                          Y + y,
+                          SSD1306_PIXEL_ON);
 
-        /*
-         * Octant 3
-         */
-        px = (int16_t)X - y;
-        py = (int16_t)Y + x;
+        SSD1306_DrawPixel(pSSD1306,
+                          X - x,
+                          Y - y,
+                          SSD1306_PIXEL_ON);
 
-        if((px >= 0) && (px < pSSD1306->Width) &&
-           (py >= 0) && (py < pSSD1306->Height))
-        {
-            SSD1306_DrawPixel(pSSD1306,
-                              (uint8_t)px,
-                              (uint8_t)py,
-                              SSD1306_PIXEL_ON);
-        }
+        SSD1306_DrawPixel(pSSD1306,
+                          X - y,
+                          Y - x,
+                          SSD1306_PIXEL_ON);
 
-        /*
-         * Octant 4
-         */
-        px = (int16_t)X - x;
-        py = (int16_t)Y + y;
+        SSD1306_DrawPixel(pSSD1306,
+                          X + y,
+                          Y - x,
+                          SSD1306_PIXEL_ON);
 
-        if((px >= 0) && (px < pSSD1306->Width) &&
-           (py >= 0) && (py < pSSD1306->Height))
-        {
-            SSD1306_DrawPixel(pSSD1306,
-                              (uint8_t)px,
-                              (uint8_t)py,
-                              SSD1306_PIXEL_ON);
-        }
-
-        /*
-         * Octant 5
-         */
-        px = (int16_t)X - x;
-        py = (int16_t)Y - y;
-
-        if((px >= 0) && (px < pSSD1306->Width) &&
-           (py >= 0) && (py < pSSD1306->Height))
-        {
-            SSD1306_DrawPixel(pSSD1306,
-                              (uint8_t)px,
-                              (uint8_t)py,
-                              SSD1306_PIXEL_ON);
-        }
-
-        /*
-         * Octant 6
-         */
-        px = (int16_t)X - y;
-        py = (int16_t)Y - x;
-
-        if((px >= 0) && (px < pSSD1306->Width) &&
-           (py >= 0) && (py < pSSD1306->Height))
-        {
-            SSD1306_DrawPixel(pSSD1306,
-                              (uint8_t)px,
-                              (uint8_t)py,
-                              SSD1306_PIXEL_ON);
-        }
-
-        /*
-         * Octant 7
-         */
-        px = (int16_t)X + y;
-        py = (int16_t)Y - x;
-
-        if((px >= 0) && (px < pSSD1306->Width) &&
-           (py >= 0) && (py < pSSD1306->Height))
-        {
-            SSD1306_DrawPixel(pSSD1306,
-                              (uint8_t)px,
-                              (uint8_t)py,
-                              SSD1306_PIXEL_ON);
-        }
-
-        /*
-         * Octant 8
-         */
-        px = (int16_t)X + x;
-        py = (int16_t)Y - y;
-
-        if((px >= 0) && (px < pSSD1306->Width) &&
-           (py >= 0) && (py < pSSD1306->Height))
-        {
-            SSD1306_DrawPixel(pSSD1306,
-                              (uint8_t)px,
-                              (uint8_t)py,
-                              SSD1306_PIXEL_ON);
-        }
+        SSD1306_DrawPixel(pSSD1306,
+                          X + x,
+                          Y - y,
+                          SSD1306_PIXEL_ON);
 
         y++;
 
@@ -405,6 +347,7 @@ void SSD1306_DrawCircle(SSD1306_Handle_t *pSSD1306,
         else
         {
             x--;
+
             decision += (2 * (y - x)) + 1;
         }
     }
@@ -427,9 +370,9 @@ void SSD1306_DrawCircle(SSD1306_Handle_t *pSSD1306,
  */
 
 void SSD1306_FillCircle(SSD1306_Handle_t *pSSD1306,
-                        uint8_t X,
-                        uint8_t Y,
-                        uint8_t Radius)
+                        int16_t X,
+                        int16_t Y,
+                        int16_t Radius)
 {
     int16_t x;
     int16_t y;
@@ -438,6 +381,11 @@ void SSD1306_FillCircle(SSD1306_Handle_t *pSSD1306,
     if(pSSD1306 == 0)
     {
         return;
+    }
+
+    if(Radius < 0)
+    {
+    	return;
     }
 
     x = Radius;
@@ -488,28 +436,34 @@ void SSD1306_FillCircle(SSD1306_Handle_t *pSSD1306,
 
 /*
  * ================================================================
+ *
  * SSD1306_DrawBitmap
+ *
  * ================================================================
  *
  * Draw a bitmap into the framebuffer.
  *
  * X, Y:
+ *
  *     Top-left position of the bitmap.
  *
  * Width:
+ *
  *     Bitmap width in pixels.
  *
  * Height:
+ *
  *     Bitmap height in pixels.
  *
  * pBitmap:
+ *
  *     Pointer to bitmap data.
  *
  * Bitmap format:
  *
- *     1 bit per pixel
+ *     1 bit per pixel.
  *
- * The bitmap is stored in rows.
+ * The bitmap is stored row by row.
  *
  * Each byte contains 8 horizontal pixels.
  *
@@ -519,79 +473,84 @@ void SSD1306_FillCircle(SSD1306_Handle_t *pSSD1306,
  * Bit 7 -> eighth pixel
  *
  */
-
-void SSD1306_DrawBitmap(SSD1306_Handle_t *pSSD1306, uint8_t X, uint8_t Y, const uint8_t *pBitmap, uint8_t Width, uint8_t Height)
+void SSD1306_DrawBitmap(SSD1306_Handle_t *pSSD1306, int16_t X, int16_t Y, const uint8_t *pBitmap, int16_t Width, int16_t Height)
 {
-	uint16_t byteIndex;
-	uint8_t bitIndex;
-	uint8_t pixelState;
+    int16_t x;
+    int16_t y;
+    uint16_t byteIndex;
+    uint8_t bitIndex;
+    uint16_t bytesPerRow;
 
+    if(pSSD1306 == 0)
+    {
+        return;
+    }
 
-	if(pSSD1306 == 0)
-	{
-		return;
-	}
+    if(pBitmap == 0)
+    {
+        return;
+    }
 
+    if((Width <= 0) || (Height <= 0))
+    {
+        return;
+    }
 
-	if(pBitmap == 0)
-	{
-		return;
-	}
+    /*
+     * Calculate the number of bytes
+     * required for one bitmap row.
+     *
+     * Example:
+     *
+     * Width = 8  -> 1 byte
+     * Width = 13 -> 2 bytes
+     * Width = 16 -> 2 bytes
+     */
 
+    bytesPerRow = ((uint16_t)Width + 7U) / 8U;
 
-	if(Width == 0 || Height == 0)
-	{
-		return;
-	}
+    for(y = 0; y < Height; y++)
+    {
+        for(x = 0; x < Width; x++)
+        {
+            /*
+             * Locate the byte containing
+             * the current pixel.
+             */
 
+            byteIndex = ((uint16_t)y * bytesPerRow) +
+                        ((uint16_t)x / 8U);
 
-	/*
-	 * Each row contains enough bytes to represent
-	 * Width pixels.
-	 */
-	uint8_t bytesPerRow = (Width + 7) / 8;
+            /*
+             * Determine the bit position
+             * inside that byte.
+             */
 
+            bitIndex = (uint8_t)((uint16_t)x % 8U);
 
-	byteIndex = 0;
+            /*
+             * LSB-first bitmap format:
+             *
+             * Bit 0 -> first pixel
+             * Bit 1 -> second pixel
+             * ...
+             * Bit 7 -> eighth pixel
+             */
 
-
-	for(uint8_t y = 0; y < Height; y++)
-	{
-		for(uint8_t x = 0; x < Width; x++)
-		{
-			/*
-			 * Determine which byte contains this pixel.
-			 */
-			byteIndex = (y * bytesPerRow) + (x / 8);
-
-
-			/*
-			 * Determine the bit inside that byte.
-			 */
-			bitIndex = x % 8;
-
-
-			/*
-			 * Check whether the bitmap pixel is ON.
-			 */
-			if(pBitmap[byteIndex] & (1 << bitIndex))
-			{
-				pixelState = SSD1306_PIXEL_ON;
-			}
-			else
-			{
-				pixelState = SSD1306_PIXEL_OFF;
-			}
-
-
-			/*
-			 * Draw the pixel into the framebuffer.
-			 *
-			 * FramebufferSetPixel() performs boundary
-			 * checking, so bitmap clipping is handled
-			 * automatically.
-			 */
-			SSD1306_DrawPixel(pSSD1306, X + x, Y + y, pixelState);
-		}
-	}
+            if((pBitmap[byteIndex] & (1U << bitIndex)) != 0U)
+            {
+                SSD1306_DrawPixel(pSSD1306,
+                                  X + x,
+                                  Y + y,
+                                  SSD1306_PIXEL_ON);
+            }
+            else
+            {
+                SSD1306_DrawPixel(pSSD1306,
+                                  X + x,
+                                  Y + y,
+                                  SSD1306_PIXEL_OFF);
+            }
+        }
+    }
 }

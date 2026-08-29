@@ -32,15 +32,23 @@
  * ================================================================
  */
 
-#define SSD1306_FONT_SPACE_INDEX     0
-#define SSD1306_FONT_0_INDEX         1
-#define SSD1306_FONT_9_INDEX         10
-#define SSD1306_FONT_A_INDEX         11
-#define SSD1306_FONT_Z_INDEX         36
-#define SSD1306_FONT_MINUS_INDEX     37
-#define SSD1306_FONT_COLON_INDEX     38
-#define SSD1306_FONT_DOT_INDEX       39
-#define SSD1306_FONT_PERCENT_INDEX   40
+#define SSD1306_FONT_SPACE_INDEX      0
+
+#define SSD1306_FONT_0_INDEX          1
+#define SSD1306_FONT_9_INDEX          10
+
+#define SSD1306_FONT_A_INDEX          11
+#define SSD1306_FONT_Z_INDEX          36
+
+#define SSD1306_FONT_MINUS_INDEX      37
+#define SSD1306_FONT_COLON_INDEX      38
+#define SSD1306_FONT_DOT_INDEX        39
+#define SSD1306_FONT_PERCENT_INDEX    40
+
+#define SSD1306_FONT_PLUS_INDEX       41
+#define SSD1306_FONT_SLASH_INDEX      42
+#define SSD1306_FONT_HASH_INDEX       43
+#define SSD1306_FONT_DEGREE_INDEX     44
 
 
 /*
@@ -194,7 +202,25 @@ static const uint8_t SSD1306_Font5x7[][SSD1306_FONT_WIDTH] =
     {0x00, 0x40, 0x60, 0x00, 0x00},
 
     /* % */
-    {0x63, 0x13, 0x08, 0x64, 0x63}
+    {0x63, 0x13, 0x08, 0x64, 0x63},
+
+    /* + */
+
+    {0x08, 0x08, 0x3E, 0x08, 0x08},
+
+    /* / */
+
+    {0x40, 0x30, 0x0C, 0x03, 0x00},
+
+    /* # */
+
+    {0x14, 0x7F, 0x14, 0x7F, 0x14},
+
+    /* Degree */
+
+    {0x06, 0x09, 0x09, 0x06, 0x00}
+
+
 };
 
 

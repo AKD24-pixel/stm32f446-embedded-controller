@@ -10,7 +10,7 @@
  */
 
 #include "ssd1306_ui.h"
-
+#include "ssd1306_text.h"
 
 /*
  * ================================================================
@@ -262,7 +262,7 @@ void SSD1306_UI_ShowHomeScreen(SSD1306_Handle_t *pSSD1306)
 
 	SSD1306_WriteUInt(pSSD1306, UIState.Frequency);
 
-	SSD1306_WriteString(pSSD1306, " MHz");
+	SSD1306_WriteString(pSSD1306, " MHZ");
 
 
 	/*
@@ -274,7 +274,7 @@ void SSD1306_UI_ShowHomeScreen(SSD1306_Handle_t *pSSD1306)
 
 	SSD1306_WriteUInt(pSSD1306, UIState.Bandwidth);
 
-	SSD1306_WriteString(pSSD1306, " MHz");
+	SSD1306_WriteString(pSSD1306, " MHZ");
 
 
 	/*
@@ -362,3 +362,8 @@ void SSD1306_UI_ShowSettingsScreen(SSD1306_Handle_t *pSSD1306)
 
 	SSD1306_UI_Show(pSSD1306);
 }
+
+
+
+
+
